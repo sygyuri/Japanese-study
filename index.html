@@ -139,13 +139,18 @@ let player=null, ready=false, seg=null, loop=false, loopBtn=null, pending=null;
 window.onYouTubeIframeAPIReady=function(){
   player=new YT.Player("yt",{videoId:VID,playerVars:{playsinline:1,rel:0,modestbranding:1,cc_load_policy:0},
     events:{onReady:()=>{ready=true;if(pending){const p=pending;pending=null;playSeg(p.it,p.btn,p.lp)}},
-      onStateChange:e=>{if(e.data===YT.PlayerState.ENDED&&seg&&loop){setTimeout(()=>start(seg),600)}}}});
+      onStateChange:e=>{if(e.data===YT.PlayerState.ENDED&&seg&&loop){setTimeout(()=>start(seg),600)}},
+      onError:e=>{if(!seg)return;const u="https://youtu.be/"+seg.vid+"?t="+Math.max(0,Math.floor(seg.t-1));document.getElementById("now").innerHTML='이 영상은 채널 설정 때문에 이 페이지 안에서는 재생이 막혀 있어요. <a href="'+u+'" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">유튜브에서 이 구간 열기 ↗</a>';}}});
 };
 function start(s){
   player.loadVideoById({videoId:s.vid,startSeconds:Math.max(0,s.t-0.3),endSeconds:s.t+s.len+0.5});
   player.setPlaybackRate(parseFloat(document.getElementById("speed").value));
 }
 function playSeg(it,btn,lp){
+  // 채널이 다른 사이트 재생을 막은 영상(오류 150): 클릭 즉시 유튜브의 그 구간으로 열기
+  const NOEMBED=["v0YTen9iPy4","rIwu6MYdKuE","_gy3h9m-_JI","8ANeWZBs8vw"];
+  const v0=it.vid||VID;
+  if(NOEMBED.includes(v0)){window.open("https://youtu.be/"+v0+"?t="+Math.max(0,Math.floor(it.t-1)),"_blank","noopener");return}
   if(!ready){pending={it,btn,lp};return}
   seg={vid:it.vid||VID,t:it.t,len:it.len};
   loop=!!lp;
