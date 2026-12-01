@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>아따맘마 하루 한 편</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500&display=swap">
+<style>
+/* Layout: one study column. Episode card on top, then the 4 steps in order, each step a numbered section */
+:root{
+  --bg:#fdf9f5; --surface:#ffffff; --fg:#2d2620; --muted:#74695e; --line:#efe4d8;
+  --accent:#c0561b; --accent-soft:#fbeadd; --accent-fg:#ffffff; --hint:#3d6f9a; --hint-soft:#e7f0f8;
+  --ok:#2f7d4f; --ok-soft:#e3f3e9; --bad:#b23a3a; --bad-soft:#f9e4e4;
+  --jp:"Zen Maru Gothic","Noto Sans JP",system-ui,sans-serif;
+  --kr:"Noto Sans KR",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1a1511; --surface:#241d17; --fg:#f3ebe2; --muted:#b0a395; --line:#3a2f25;
+  --accent:#f0a062; --accent-soft:#3d2a1b; --accent-fg:#1d140c; --hint:#8fc0e8; --hint-soft:#1d2a36;
+  --ok:#7fd3a0; --ok-soft:#1b3326; --bad:#f09a9a; --bad-soft:#3a1f22; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1a1511; --surface:#241d17; --fg:#f3ebe2; --muted:#b0a395; --line:#3a2f25;
+  --accent:#f0a062; --accent-soft:#3d2a1b; --accent-fg:#1d140c; --hint:#8fc0e8; --hint-soft:#1d2a36;
+  --ok:#7fd3a0; --ok-soft:#1b3326; --bad:#f09a9a; --bad-soft:#3a1f22; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--kr);font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 72px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:20px}
+header h1{font-family:var(--jp);font-size:1.6rem;margin:0}
+header p{margin:.2rem 0 0;color:var(--muted)}
+header nav{margin-top:.4rem;font-size:.9rem;display:flex;gap:14px;flex-wrap:wrap}
+a{color:var(--accent)}
+.daybar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.daybar select{font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);max-width:100%}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:6px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ep .jt{font-family:var(--jp);font-size:1.35rem;margin:0;line-height:1.4}
+.ep .kt{margin:0;color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:.8rem;background:var(--accent-soft);color:var(--fg);border-radius:999px;padding:2px 10px}
+.btn{font:inherit;font-size:.92rem;display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:8px 14px;cursor:pointer;text-decoration:none;border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.big{font-size:1rem;padding:11px 16px;justify-content:center}
+.btn:focus-visible,.tabs button:focus-visible,.opt:focus-visible,.w:focus-visible{outline:3px solid var(--hint);outline-offset:2px}
+.btn.playing{box-shadow:0 0 0 3px var(--accent-soft)}
+.muted{color:var(--muted);font-size:.9rem}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.steps label{display:flex;gap:8px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;font-size:.88rem;line-height:1.4}
+.steps input{margin-top:2px;accent-color:var(--accent)}
+.steps b{display:block}
+.sec{display:flex;flex-direction:column;gap:14px}
+.sec>h2{margin:8px 0 0;font-size:1.05rem;display:flex;align-items:baseline;gap:10px}
+.sec>h2 .no{font-family:var(--jp);color:var(--accent);font-size:1.3rem}
+.sec>h2 .min{font-weight:400;font-size:.85rem;color:var(--muted)}
+.howto{margin:0;padding-left:1.2rem}
+.howto li{margin:2px 0}
+.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.meta .who{font-weight:700;color:var(--accent)}
+.jp{font-family:var(--jp);font-size:1.4rem;line-height:2.3;font-weight:500;margin:0}
+.j{font-family:var(--jp)}
+rt{font-family:"Noto Sans JP",sans-serif;font-size:.5em;color:var(--accent);font-weight:400}
+.pron{margin:0;color:var(--muted);font-size:.95rem}
+.ko{margin:0;font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+h3{margin:0;font-size:.78rem;letter-spacing:.08em;color:var(--muted)}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.w{font:inherit;text-align:left;background:var(--accent-soft);border:0;border-radius:10px;padding:8px 10px;cursor:pointer;color:var(--fg)}
+.w .k{font-family:var(--jp);font-size:1.05rem;display:block}
+.w .r{font-size:.78rem;color:var(--muted)}
+.w .m{font-size:.85rem;display:block}
+ul.pts{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:6px}
+.tip{background:var(--hint-soft);border-radius:10px;padding:10px 12px;font-size:.9rem}
+.tip b{color:var(--hint)}
+.lv{display:inline-block;font-size:.75rem;font-weight:700;border-radius:6px;padding:1px 8px;background:var(--hint-soft);color:var(--hint);margin-right:6px}
+.qtext{margin:0;line-height:2}
+.qtext .j{font-size:1.2rem}
+.opts{display:grid;grid-template-columns:1fr;gap:8px}
+.opt{font:inherit;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;min-height:46px;font-family:var(--jp);font-size:1.05rem;line-height:1.9}
+.opt.kr{font-family:var(--kr);font-size:.95rem;line-height:1.5}
+.opt.ok{background:var(--ok-soft);border-color:var(--ok)}
+.opt.bad{background:var(--bad-soft);border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+.exp{border-left:3px solid var(--accent);padding:4px 0 4px 12px;font-size:.92rem}
+.ex{background:var(--bg);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.ex .jx{font-family:var(--jp);font-size:1.15rem;line-height:2.1}
+.say{font:inherit;border:0;background:var(--accent-soft);color:var(--fg);border-radius:8px;padding:2px 8px;cursor:pointer;font-size:.85rem;align-self:flex-start}
+.sit{font-weight:500}
+.gap{height:42vh;display:flex;align-items:flex-end;justify-content:center;color:var(--muted);font-size:.85rem;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.model .jp{font-size:1.3rem}
+.notes{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:6px;font-size:.92rem}
+.prog{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);width:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.score{font-family:var(--jp);font-size:2.2rem;text-align:center;margin:0}
+#ttsWarn{background:var(--hint-soft);border-radius:10px;padding:10px 12px;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>아따맘마 하루 한 편</h1>
+    <p>공식 무료 에피소드 한 편으로 보기 → 문장 → 표현 → 말하기 (하루 약 40분)</p>
+    <nav><a href="./">← 오늘의 일본어 문장</a><a href="kanji.html">상용한자 하루 한 편</a></nav>
+  </header>
+
+  <div class="daybar">
+    <label for="daySel" class="muted">일차</label>
+    <select id="daySel"></select>
+  </div>
+
+  <div class="tabs" role="group" aria-label="보기">
+    <button data-tab="lesson" aria-pressed="true">오늘 수업</button>
+    <button data-tab="review" aria-pressed="false">주간 복습</button>
+  </div>
+
+  <div id="ttsWarn" hidden>이 기기에서 일본어 음성을 찾지 못했어요. 🔊 버튼이 조용하면 유튜브 장면 버튼으로 들어 주세요.</div>
+
+  <div id="lesson" class="sec"></div>
+  <section id="review" class="card" hidden></section>
+</div>
+
+<script src="atashinchi-days.js"></script>
+<script>
+(function(){
+  function st(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  function rb(s){return s.replace(/\[([^|\]]+)\|([^\]]+)\]/g,'<ruby>$1<rt>$2</rt></ruby>')}
+  function kana(s){return s.replace(/\[([^|\]]+)\|([^\]]+)\]/g,'$2').replace(/<[^>]+>/g,'')}
+  function fmt(t){return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")}
+  function yt(vid,t){return "https://youtu.be/"+vid+(t?"?t="+Math.max(0,Math.floor(t-1)):"")}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
+
+  var jaVoice=null;
+  function pick(){try{jaVoice=speechSynthesis.getVoices().find(function(v){return /^ja/i.test(v.lang)})||null}catch(e){}}
+  try{pick();speechSynthesis.onvoiceschanged=pick}catch(e){}
+  function say(text,rate,btn){
+    try{
+      if(!("speechSynthesis" in window)){document.getElementById("ttsWarn").hidden=false;return}
+      speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(text);u.lang="ja-JP";u.rate=rate||1;if(jaVoice)u.voice=jaVoice;
+      if(btn){btn.classList.add("playing");u.onend=u.onerror=function(){btn.classList.remove("playing")}}
+      speechSynthesis.speak(u);
+      setTimeout(function(){if(!jaVoice){pick();if(!jaVoice)document.getElementById("ttsWarn").hidden=false}},800);
+    }catch(e){document.getElementById("ttsWarn").hidden=false}
+  }
+
+  // Seoul date today
+  function seoulToday(){var d=new Date(Date.now()+9*3600e3);return d.toISOString().slice(0,10)}
+  function defaultDay(){
+    var q=parseInt(new URLSearchParams(location.search).get("day"),10);
+    if(q&&ADAYS.some(function(d){return d.n===q}))return q;
+    var t=seoulToday(),best=ADAYS[0].n;
+    ADAYS.forEach(function(d){if(d.date<=t)best=d.n});
+    return best;
+  }
+  var cur=defaultDay(), tab="lesson";
+  var sel=document.getElementById("daySel");
+  var WD="일월화수목금토";
+  ADAYS.forEach(function(d){
+    var o=document.createElement("option");o.value=d.n;
+    var dt=new Date(d.date+"T00:00:00Z");
+    o.textContent=d.n+"일차 · "+(dt.getUTCMonth()+1)+"/"+dt.getUTCDate()+"("+WD[dt.getUTCDay()]+") · "+d.ep+"화";
+    sel.appendChild(o);
+  });
+  sel.value=cur;
+  sel.onchange=function(){cur=+sel.value;history.replaceState(null,"","?day="+cur);render()};
+  document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){tab=b.dataset.tab;render()}});
+
+  function day(){return ADAYS.find(function(d){return d.n===cur})}
+
+  function quizBlock(q,onDone){
+    var box=document.createElement("div");box.className="card";
+    var isKr=!/[ぁ-んァ-ン一-鿿]/.test(q.opts.join(""));
+    box.innerHTML='<p class="qtext"><span class="lv">'+q.lv+'</span>'+rb(q.q)+'</p><div class="opts"></div><div class="exp" hidden></div>';
+    var order=shuffle(q.opts.map(function(_,i){return i}));
+    var ob=box.querySelector(".opts");
+    order.forEach(function(i){
+      var b=document.createElement("button");b.className="opt"+(isKr?" kr":"");b.innerHTML=rb(q.opts[i]);
+      b.onclick=function(){
+        ob.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
+        var right=i===q.a;
+        b.classList.add(right?"ok":"bad");
+        if(!right){ob.children[order.indexOf(q.a)].classList.add("ok")}
+        var e=box.querySelector(".exp");e.hidden=false;e.innerHTML=(right?"<b>정답!</b> ":"<b>아쉬워요.</b> ")+rb(q.exp);
+        if(onDone)onDone(right);
+      };
+      ob.appendChild(b);
+    });
+    return box;
+  }
+
+  function renderLesson(){
+    var d=day(),L=document.getElementById("lesson");L.innerHTML="";
+    var key="atta"+d.n+"_";
+    // Episode card
+    var ep=document.createElement("section");ep.className="card ep";
+    var steps=[["보기","10분"],["문장 3개 + 문제","15분"],["응용 표현","8분"],["말하기","7분"]];
+    ep.innerHTML='<p class="jt" lang="ja">「'+d.title+'」第'+d.ep+'話</p><p class="kt">'+d.ko+'</p>'+
+      '<div class="chips"><span class="chip">오늘의 주제: '+d.theme+'</span><span class="chip">영상 약 '+d.min+'분</span></div>'+
+      '<a class="btn big" target="_blank" rel="noopener" href="'+yt(d.vid)+'">▶ 유튜브에서 에피소드 보기</a>'+
+      '<p class="muted" style="margin:0">공식 채널이 다른 사이트 재생을 막아 두어서 유튜브 새 탭(앱)으로 열려요.</p>'+
+      '<ul class="steps">'+steps.map(function(s,i){return '<li><label><input type="checkbox" data-k="'+key+'s'+i+'"><span><b>'+(i+1)+'. '+s[0]+'</b>'+s[1]+'</span></label></li>'}).join("")+'</ul>';
+    ep.querySelectorAll("input").forEach(function(c){c.checked=st(c.dataset.k)==="1";c.onchange=function(){st(c.dataset.k,c.checked?"1":"0")}});
+    L.appendChild(ep);
+
+    // Step 1
+    var s1=sec(1,"보기","10분");
+    var c1=document.createElement("div");c1.className="card";
+    c1.innerHTML='<ol class="howto"><li><b>1회차</b>: 자막 없이 그냥 보면서 아는 단어만 건져요. 다 못 알아들어도 괜찮아요.</li>'+
+      '<li><b>2회차</b>: 아래 문장 3개의 장면(▶ 버튼)만 골라 다시 들어요. 무슨 말일지 먼저 추측해 보세요.</li>'+
+      '<li>유튜브 자막은 영어 자막과 일본어 자동 자막이 있어요. 자동 자막은 틀린 곳이 많으니 참고만 하세요.</li></ol>';
+    s1.appendChild(c1);L.appendChild(s1);
+
+    // Step 2
+    var s2=sec(2,"오늘의 문장 3개","15분");
+    d.items.forEach(function(it,i){
+      var c=document.createElement("article");c.className="card";
+      var text=kana(it.jp);
+      c.innerHTML='<div class="meta"><span class="who">'+it.who+'</span><span>'+fmt(it.t)+'부터 약 '+it.len+'초</span></div>'+
+        '<p class="jp" lang="ja">'+rb(it.jp)+'</p><p class="pron">'+it.pron+'</p><p class="ko">'+it.ko+'</p>'+
+        '<div class="btns"><a class="btn" target="_blank" rel="noopener" href="'+yt(d.vid,it.t)+'">▶ 이 장면 보기</a>'+
+        '<button class="btn ghost" data-r="0.7">🔊 느리게</button><button class="btn ghost" data-r="1">🔊 보통</button></div>'+
+        '<h3>단어 · 눌러서 듣기</h3><div class="words">'+it.words.map(function(w){return '<button class="w" data-w="'+w[1]+'"><span class="k" lang="ja">'+w[0]+'</span><span class="r">'+w[1]+'</span><span class="m">'+w[2]+'</span></button>'}).join("")+'</div>'+
+        '<h3>핵심 포인트</h3><ul class="pts">'+it.pts.map(function(p){return '<li>'+rb(p)+'</li>'}).join("")+'</ul>'+
+        '<div class="tip">'+it.tip+'</div>';
+      c.querySelectorAll("[data-r]").forEach(function(b){b.onclick=function(){say(text,+b.dataset.r,b)}});
+      c.querySelectorAll(".w").forEach(function(b){b.onclick=function(){say(b.dataset.w.replace(/〜/g,""),0.8,b)}});
+      s2.appendChild(c);
+    });
+    var qh=document.createElement("h3");qh.textContent="문제 3개 · 초급 → 중급 → 고급";s2.appendChild(qh);
+    d.quiz.forEach(function(q){s2.appendChild(quizBlock(q))});
+    L.appendChild(s2);
+
+    // Step 3
+    var s3=sec(3,"응용 표현","8분");
+    d.expr.forEach(function(e){
+      var c=document.createElement("article");c.className="card";
+      c.innerHTML='<p class="jp" lang="ja" style="font-size:1.3rem">'+rb(e.jp)+'</p><p class="pron">'+e.pron+' · '+e.ko+'</p><p style="margin:0">'+rb(e.desc)+'</p>'+
+        '<div class="ex"><span class="jx" lang="ja">'+rb(e.ex[0])+'</span><span class="pron">'+e.ex[1]+'</span><span>'+e.ex[2]+'</span><button class="say">🔊 듣기</button></div>';
+      c.querySelector(".say").onclick=function(ev){say(kana(e.ex[0]),0.9,ev.currentTarget)};
+      s3.appendChild(c);
+    });
+    L.appendChild(s3);
+
+    // Step 4
+    var s4=sec(4,"말하기","7분");
+    var sh=document.createElement("div");sh.className="card";
+    sh.innerHTML='<b>섀도잉</b><ol class="howto"><li>문장 1~3을 🔊 느리게 들으며 3번 따라 말해요.</li><li>유튜브에서 ▶ 장면을 열고 0.75배속으로 2번, 1배속으로 2번 캐릭터와 동시에 말해요. (유튜브 ⚙ → 재생 속도)</li><li>마지막은 보지 않고 한 번 말해 보세요.</li></ol>';
+    s4.appendChild(sh);
+    var sp=document.createElement("div");sp.className="card";
+    sp.innerHTML='<b>직접 말하기</b><p class="sit" style="margin:0">'+d.speak.sit+'</p><p class="muted" style="margin:0">먼저 입으로 말해 본 뒤에 아래를 보세요.</p>'+
+      '<div class="gap">↓ 모범답안</div>'+
+      '<div class="model"><p class="jp" lang="ja">'+rb(d.speak.jp)+'</p><p class="pron">'+d.speak.pron+'</p><p class="ko">'+d.speak.ko+'</p>'+
+      '<button class="say">🔊 듣기</button><h3 style="margin-top:10px">초급자가 자주 틀리는 부분</h3><ul class="notes">'+d.speak.notes.map(function(n){return '<li>'+rb(n)+'</li>'}).join("")+'</ul></div>';
+    sp.querySelector(".say").onclick=function(ev){say(kana(d.speak.jp),0.9,ev.currentTarget)};
+    s4.appendChild(sp);
+    L.appendChild(s4);
+  }
+  function sec(no,name,min){
+    var s=document.createElement("section");s.className="sec";
+    s.innerHTML='<h2><span class="no">STEP '+no+'</span>'+name+'<span class="min">약 '+min+'</span></h2>';
+    return s;
+  }
+
+  // Weekly review: the last 5 lesson days up to the current one
+  function renderReview(){
+    var R=document.getElementById("review");
+    var days=ADAYS.filter(function(d){return d.n<=cur&&d.n>cur-5});
+    var qs=[];
+    days.forEach(function(d){
+      d.quiz.forEach(function(q){qs.push(q)});
+      d.items.forEach(function(it,i){
+        var others=[];ADAYS.forEach(function(x){x.items.forEach(function(y){if(y!==it)others.push(y.ko)})});
+        qs.push({lv:"듣고 뜻 고르기",listen:kana(it.jp),q:"🔊 버튼으로 듣고 뜻을 골라 보세요. ("+d.n+"일차)",opts:[it.ko].concat(shuffle(others).slice(0,3)),a:0,exp:'<span class="j">'+rb(it.jp)+'</span><br>'+it.pron});
+      });
+    });
+    qs=shuffle(qs).slice(0,15);
+    var i=0,score=0;
+    R.innerHTML='<div class="row"><b>'+days[0].n+'~'+cur+'일차 복습 · '+qs.length+'문제</b><span class="muted" id="cnt"></span></div><div class="prog"><i id="bar"></i></div><div id="qbox"></div>';
+    function next(){
+      var box=document.getElementById("qbox");box.innerHTML="";
+      document.getElementById("cnt").textContent=(i+1)+" / "+qs.length;
+      document.getElementById("bar").style.width=(i/qs.length*100)+"%";
+      if(i>=qs.length){
+        document.getElementById("cnt").textContent="";
+        document.getElementById("bar").style.width="100%";
+        box.innerHTML='<p class="score">'+score+' / '+qs.length+'</p><p class="muted" style="text-align:center">틀린 문장은 오늘 수업 탭에서 장면을 다시 들어 보세요.</p><div class="row" style="justify-content:center"><button class="btn" id="again">다시 풀기</button></div>';
+        document.getElementById("again").onclick=renderReview;return;
+      }
+      var q=qs[i];
+      var qb=quizBlock(q,function(ok){if(ok)score++;nb.hidden=false});
+      qb.style.border="0";qb.style.padding="0";
+      if(q.listen){var sb=document.createElement("div");sb.className="btns";sb.innerHTML='<button class="btn ghost">🔊 느리게</button><button class="btn ghost">🔊 보통</button>';
+        sb.children[0].onclick=function(e){say(q.listen,0.7,e.currentTarget)};sb.children[1].onclick=function(e){say(q.listen,1,e.currentTarget)};
+        qb.insertBefore(sb,qb.children[1]);}
+      box.appendChild(qb);
+      var nb=document.createElement("button");nb.className="btn";nb.textContent=i+1<qs.length?"다음 문제":"결과 보기";nb.hidden=true;
+      nb.onclick=function(){i++;next();window.scrollTo({top:R.offsetTop-10})};
+      box.appendChild(nb);
+    }
+    next();
+  }
+
+  function render(){
+    document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.tab===tab?"true":"false")});
+    document.getElementById("lesson").hidden=tab!=="lesson";
+    document.getElementById("review").hidden=tab!=="review";
+    try{speechSynthesis.cancel()}catch(e){}
+    if(tab==="lesson")renderLesson();else renderReview();
+  }
+  render();
+})();
+</script>
+</body>
+</html>
