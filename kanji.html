@@ -86,7 +86,7 @@ ruby rt{font-family:"Noto Sans JP",sans-serif;font-size:.55em;color:var(--accent
     <div class="vid"><iframe id="yt" title="상용한자 영상" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
     <div class="row">
       <span class="muted" id="vidInfo"></span>
-      <a id="ytLink" target="_blank" rel="noopener">유튜브에서 열기</a>
+      <span><a id="pdfLink" target="_blank" rel="noopener">🖨 시험지 PDF</a> · <a id="ytLink" target="_blank" rel="noopener">유튜브에서 열기</a></span>
     </div>
   </section>
 
@@ -131,6 +131,7 @@ ruby rt{font-family:"Noto Sans JP",sans-serif;font-size:.55em;color:var(--accent
   function render(){
     document.getElementById('dayDate').textContent=cur.date+(cur.date>today?' 예정':'');
     document.getElementById('yt').src='https://www.youtube-nocookie.com/embed/'+cur.vid+'?rel=0';
+    document.getElementById('pdfLink').href='tests/day'+String(cur.day).padStart(2,'0')+'.pdf';
     document.getElementById('ytLink').href='https://www.youtube.com/watch?v='+cur.vid+'&list=PLd8wQ93QZ1O4';
     var best=store.get('kbest-'+cur.day);
     document.getElementById('vidInfo').textContent=cur.day+'일차 · 한자 '+cur.items.length+'자 · 단어 출처: '+cur.src+(best!=null?' · 최고 점수 '+best+'%':'');
