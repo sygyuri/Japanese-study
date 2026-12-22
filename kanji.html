@@ -66,6 +66,63 @@ ruby rt{font-family:"Noto Sans JP",sans-serif;font-size:.55em;color:var(--accent
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .score{font-family:var(--jp);font-size:2.2rem;text-align:center;margin:0}
 .wrong li{margin:4px 0}
+
+/* 한자 가족 */
+#family{--fam:#7348d8;--fam-soft:#efe9fd;--fam-fg:#fff;display:flex;flex-direction:column;gap:14px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #family{--fam:#b39bff;--fam-soft:#2c2442;--fam-fg:#17121f}}
+:root[data-theme="dark"] #family{--fam:#b39bff;--fam-soft:#2c2442;--fam-fg:#17121f}
+.fchips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.fchip{font:inherit;flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:4px 12px 4px 6px;cursor:pointer}
+.fchip b{font-family:var(--jp);font-size:1.15rem;width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;background:var(--fam-soft);color:var(--fam)}
+.fchip[aria-pressed="true"]{border-color:var(--fam);box-shadow:0 0 0 2px var(--fam-soft)}
+.fhead{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.fpill{display:inline-block;background:var(--fam);color:var(--fam-fg);font-weight:700;font-size:.78rem;letter-spacing:.04em;padding:4px 14px;border-radius:999px}
+.fhead h2{margin:0;font-size:1.5rem;line-height:1.3}
+.fhead h2 span{font-family:var(--jp)}
+.fhead p{margin:0;color:var(--muted)}
+.tree{position:relative;padding:8px 0 4px}
+.troot{width:128px;margin:0 auto;position:relative;background:var(--surface);border:3px solid var(--fam);border-radius:22px;padding:18px 8px 10px;text-align:center;box-shadow:0 0 0 8px var(--fam-soft);cursor:pointer;font:inherit;color:inherit;display:block}
+.troot .seed{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--fam);color:var(--fam-fg);font-size:.7rem;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.troot .g{width:64px;height:64px;margin:0 auto;color:var(--fam)}
+.troot .t{font-weight:700;font-size:.85rem}
+.tlines{display:block;width:100%;height:70px}
+.tlines path{fill:none;stroke:var(--fam);stroke-width:3;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.tkids{display:grid;gap:8px}
+.tkid{font:inherit;color:inherit;background:var(--surface);border:2.5px solid var(--fam);border-radius:16px;padding:8px 2px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.tkid .g{width:100%;max-width:64px;aspect-ratio:1}
+.tkid small{font-size:.7rem;color:var(--muted);white-space:nowrap}
+.tkid small.today{color:var(--fam);font-weight:700}
+.fnote{text-align:center;color:var(--muted);font-size:.92rem;margin:0}
+.gl{display:block;width:100%;height:100%}
+.gl path{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.gl path.hl{stroke:var(--fam)}
+.gl text{font-family:var(--jp);font-size:84px;fill:currentColor}
+.step{display:flex;align-items:center;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px 10px;overflow-x:auto}
+.step button{font:inherit;flex:none;width:40px;height:40px;border-radius:11px;border:1.5px solid var(--fam);background:var(--fam-soft);color:var(--fam);font-family:var(--jp);font-weight:700;font-size:1.1rem;cursor:pointer;display:grid;place-items:center}
+.step button.on{background:var(--fam);color:var(--fam-fg);box-shadow:0 4px 12px color-mix(in srgb,var(--fam) 40%,transparent)}
+.step button.q{border-style:dashed;border-color:var(--line);background:transparent;color:var(--muted)}
+.step i{flex:1 1 12px;min-width:10px;height:2px;background:var(--fam)}
+.step i.q{background:var(--line)}
+.fbar{height:5px;background:var(--line);border-radius:99px;overflow:hidden}
+.fbar i{display:block;height:100%;background:var(--fam);transition:width .25s}
+.fcard{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.parts{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 14px 5px 5px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.parts b{width:34px;height:34px;border-radius:50%;background:var(--fam);color:var(--fam-fg);display:grid;place-items:center;font-family:var(--jp);font-size:1.1rem}
+.parts span{font-family:var(--jp)}
+.bigbox{width:min(72vw,240px);aspect-ratio:1;border:3px solid var(--fam);border-radius:28px;background:var(--surface);box-shadow:0 0 0 10px var(--fam-soft);display:grid;place-items:center;margin:8px 0}
+.bigbox .g{width:72%;height:72%;background:var(--fam-soft);border-radius:14px;padding:4%}
+.yomi{font:inherit;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--fam-soft);color:var(--fg);border-radius:999px;padding:4px 16px;font-family:"Noto Sans JP",sans-serif;font-size:1.1rem;font-weight:500;cursor:pointer}
+.yomi::before{content:"🔊";font-size:.85rem}
+.fmean{font-size:1.9rem;font-weight:700;margin:0;line-height:1.2}
+.ftag{font-size:.75rem;border-radius:999px;padding:1px 8px;background:var(--fam-soft);color:var(--fam);font-weight:700}
+.mnem{align-self:stretch;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--fam);border-radius:14px;padding:12px 14px}
+.mnem .lab{font-size:.75rem;font-weight:700;color:var(--fam);letter-spacing:.03em}
+.mnem p{margin:4px 0 0;font-size:1.02rem}
+.fnav{display:flex;gap:8px;justify-content:space-between;align-self:stretch}
+.fnav .btn{background:var(--fam);border-color:var(--fam);color:var(--fam-fg)}
+.fnav .btn.ghost{background:transparent;color:var(--fam)}
+.fbtn{align-self:center}
+.credit{font-size:.75rem;color:var(--muted);text-align:center}
 </style>
 </head>
 <body>
@@ -94,13 +151,16 @@ ruby rt{font-family:"Noto Sans JP",sans-serif;font-size:.55em;color:var(--accent
     <button data-tab="words" aria-pressed="true">단어 보기</button>
     <button data-tab="test" aria-pressed="false">오늘 테스트</button>
     <button data-tab="review" aria-pressed="false">누적 복습</button>
+    <button data-tab="family" aria-pressed="false">한자 가족</button>
   </div>
 
   <section id="words" class="kgrid"></section>
   <section id="test" class="card" hidden></section>
+  <section id="family" class="card" hidden></section>
 </div>
 
 <script src="kanji-days.js"></script>
+<script src="kanji-family.js"></script>
 <script>
 (function(){
   var store={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
@@ -124,7 +184,8 @@ ruby rt{font-family:"Noto Sans JP",sans-serif;font-size:.55em;color:var(--accent
   sel.value=cur.day;
   sel.onchange=function(){cur=KDAYS.filter(function(d){return d.day==sel.value})[0];render()};
 
-  var tab='words';
+  var tab=new URLSearchParams(location.search).get('tab')||'words';
+  document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.tab===tab)});
   document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){
     tab=b.dataset.tab;document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});show()}});
 
@@ -146,7 +207,9 @@ ruby rt{font-family:"Noto Sans JP",sans-serif;font-size:.55em;color:var(--accent
   }
   function show(){
     document.getElementById('words').hidden=tab!=='words';
-    document.getElementById('test').hidden=tab==='words';
+    document.getElementById('test').hidden=tab==='words'||tab==='family';
+    document.getElementById('family').hidden=tab!=='family';
+    if(tab==='family')renderFamily(0,-1);
     if(tab==='test')startTest(cur.items,'kbest-'+cur.day,12);
     if(tab==='review'){var pool=[];KDAYS.forEach(function(d){if(d.day<=cur.day)pool=pool.concat(d.items)});startTest(pool,null,15)}
   }
@@ -201,6 +264,63 @@ ruby rt{font-family:"Noto Sans JP",sans-serif;font-size:.55em;color:var(--accent
       if(key){var vi=document.getElementById('vidInfo');vi.textContent=vi.textContent.replace(/ · 최고 점수 \d+%/,'')+' · 최고 점수 '+store.get(key)+'%'}
     }
     step();
+  }
+
+  // ===== 한자 가족 =====
+  var FK=(typeof KFAM!=='undefined')?KFAM:{},FS=(typeof KSVG!=='undefined')?KSVG:{};
+  function where(k){var r=null;KDAYS.forEach(function(d){d.items.forEach(function(it){if(it.k===k&&!r)r=d.day})});return r}
+  function glyph(ch,root){
+    var s=FS[ch+'|'+root];
+    if(!s)return '<svg class="gl" viewBox="0 0 109 109" aria-hidden="true"><text x="54.5" y="86" text-anchor="middle" style="fill:var(--fam)">'+esc(ch)+'</text></svg>';
+    var h={};s.h.forEach(function(i){h[i]=1});
+    return '<svg class="gl" viewBox="0 0 109 109" aria-hidden="true">'+s.d.map(function(d,i){return '<path'+(h[i]?' class="hl"':'')+' d="'+d+'"/>'}).join('')+'</svg>';
+  }
+  function tagOf(k){var d=where(k);if(d===cur.day)return['오늘','today'];if(d&&d<cur.day)return[d+'일차 복습',''];if(d)return[d+'일차 예고',''];return['새 글자','']}
+  function renderFamily(fi,step){
+    var box=document.getElementById('family'),fs=FK[cur.day];
+    if(!fs||!fs.length){box.innerHTML='<p class="fnote">이 일차는 아직 한자 가족 그림이 없어요. 오늘 일차부터 차례로 만들고 있어요.</p>';return}
+    var F=fs[fi],n=F.m.length;
+    var h='<div class="fchips" role="group" aria-label="오늘의 한자 가족">';
+    fs.forEach(function(x,i){h+='<button class="fchip" data-fi="'+i+'" aria-pressed="'+(i===fi)+'"><b>'+esc(x.r)+'</b>'+esc(x.rn)+'</button>'});
+    h+='</div>';
+    if(step<0){
+      h+='<div class="fhead"><span class="fpill">한자 가족 · '+cur.day+'일차 · '+(fi+1)+'/'+fs.length+'</span><h2>뿌리 <span>'+esc(F.r)+'</span> 하나로 '+n+'글자</h2><p>'+esc(F.note)+'</p></div>';
+      h+='<div class="tree"><button class="troot" data-st="0"><span class="seed">뿌리</span><div class="g">'+glyph(F.r,F.r)+'</div><div class="t">'+esc(F.rn)+'</div></button>';
+      var lines='';for(var i=0;i<n;i++){var x=(i+.5)/n*100;lines+='<path d="M50 0 C50 45,'+x+' 30,'+x+' 70"/>'}
+      h+='<svg class="tlines" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true">'+lines+'</svg>';
+      h+='<div class="tkids" style="grid-template-columns:repeat('+n+',minmax(0,1fr))">';
+      F.m.forEach(function(m,i){var t=tagOf(m.k);h+='<button class="tkid" data-st="'+(i+1)+'" aria-label="'+esc(m.k+' '+m.h)+'"><div class="g">'+glyph(m.k,F.r)+'</div><small class="'+t[1]+'">'+esc(t[0])+'</small></button>'});
+      h+='</div></div><button class="btn fbtn" data-st="0" style="background:var(--fam);border-color:var(--fam);color:var(--fam-fg)">카드로 하나씩 보기 →</button>';
+    }else{
+      var tot=n+1;
+      h+='<div class="step" role="group" aria-label="진행">';
+      for(var j=0;j<tot;j++){var ch=j?F.m[j-1].k:F.r;
+        if(j)h+='<i class="'+(j>step?'q':'')+'"></i>';
+        h+='<button data-st="'+j+'" class="'+(j===step?'on':(j>step?'q':''))+'" aria-label="'+(j>step?'아직 안 본 글자':esc(ch))+'">'+(j>step?'?':esc(ch))+'</button>'}
+      h+='</div><div class="fbar"><i style="width:'+((step+1)/tot*100)+'%"></i></div><div class="fcard">';
+      if(step===0){
+        h+='<span class="parts"><b>'+esc(F.r)+'</b><span>뿌리 글자</span></span><div class="bigbox"><div class="g">'+glyph(F.r,F.r)+'</div></div>';
+        h+='<button class="yomi" data-say="'+esc(F.rr.replace(/[^ぁ-ん]/g,' ').trim().split(/\s+/)[0]||'')+'">'+esc(F.rr)+'</button><p class="fmean">'+esc(F.rn)+'</p>';
+        h+='<div class="mnem"><div class="lab">뿌리 · '+esc(F.r)+'</div><p>'+esc(F.note)+' 이 뿌리가 들어간 '+n+'글자를 하나씩 볼게요.</p></div>';
+      }else{
+        var m=F.m[step-1],t=tagOf(m.k),rest=m.p.replace(F.r,'').replace(/^\s*\+\s*|\s*\+\s*$/g,'').trim();
+        h+='<span class="parts"><b>'+esc(F.r)+'</b><span>+ '+esc(rest)+'</span></span>';
+        h+='<div class="bigbox"><div class="g">'+glyph(m.k,F.r)+'</div></div>';
+        h+='<button class="yomi" data-say="'+esc(m.y.split(/[ ·]+/)[0])+'">'+esc(m.y)+'</button>';
+        h+='<p class="fmean">'+esc(m.h)+'</p><span class="ftag">'+esc(t[0])+'</span>';
+        h+='<div class="mnem"><div class="lab">외우는 이야기 · 뿌리 '+esc(F.r)+'</div><p>'+esc(m.st)+'</p></div>';
+      }
+      h+='<div class="fnav"><button class="btn ghost" data-st="'+(step-1)+'">← 이전</button>'+(step<n?'<button class="btn" data-st="'+(step+1)+'">다음 →</button>':(fi+1<fs.length?'<button class="btn" data-next="1">다음 가족 →</button>':'<button class="btn" data-st="-1">가족 그림으로</button>'))+'</div></div>';
+    }
+    h+='<p class="credit">이야기는 외우기 위한 것이라 실제 어원과 다를 수 있어요 · 획 데이터 <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a> (CC BY-SA 3.0)</p>';
+    box.innerHTML=h;
+    box.querySelectorAll('[data-fi]').forEach(function(b){b.onclick=function(){renderFamily(+b.dataset.fi,-1)}});
+    box.querySelectorAll('[data-st]').forEach(function(b){b.onclick=function(){renderFamily(fi,+b.dataset.st)}});
+    box.querySelectorAll('[data-next]').forEach(function(b){b.onclick=function(){renderFamily(fi+1,-1)}});
+    box.querySelectorAll('.yomi').forEach(function(b){b.onclick=function(){speak(b.dataset.say)}});
+    box.onkeydown=function(e){if(step<0)return;if(e.key==='ArrowRight'&&step<n)renderFamily(fi,step+1);if(e.key==='ArrowLeft')renderFamily(fi,step-1)};
+    var sx=null;box.ontouchstart=function(e){sx=e.touches[0].clientX};
+    box.ontouchend=function(e){if(sx==null||step<0)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(dx<-50&&step<n)renderFamily(fi,step+1);else if(dx>50)renderFamily(fi,step-1)};
   }
   render();
 })();
